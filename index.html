@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Real-Time Weather Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <header class="topbar" role="banner">
+        <div class="brand">Real‑Time Weather</div>
+        <form class="search" role="search" autocomplete="off">
+            <div class="search-input-group">
+                <input id="city-input" class="input" type="search" placeholder="ابحث عن مدينة..."
+                    aria-label="Search city" />
+                <button id="clear-input" class="icon-btn" type="button" aria-label="Clear">✕</button>
+                <ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions"></ul>
+            </div>
+            <button id="use-location" class="btn" type="button" aria-label="Use my location">استخدم موقعي</button>
+        </form>
+    </header>
+
+    <main class="container" role="main">
+        <section class="status" aria-live="polite">
+            <div id="status-content"></div>
+        </section>
+
+        <section class="current" aria-label="Current weather">
+            <div class="card card-current skeleton" id="current-card">
+                <div class="current-header">
+                    <div class="place" id="place-name">—</div>
+                    <div class="temp" id="current-temp">—°C</div>
+                </div>
+                <div class="current-body">
+                    <img id="current-icon" alt="" />
+                    <div class="desc" id="current-desc">—</div>
+                    <div class="meta">
+                        <div id="humidity">—</div>
+                        <div id="wind">—</div>
+                        <div id="sunrise">—</div>
+                        <div id="sunset">—</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast" aria-label="3-day forecast">
+            <div class="cards" id="forecast-cards">
+                <div class="card skeleton"></div>
+                <div class="card skeleton"></div>
+                <div class="card skeleton"></div>
+            </div>
+        </section>
+    </main>
+
+    <template id="forecast-card-tpl">
+        <div class="card card-forecast">
+            <div class="day"></div>
+            <img class="icon" alt="" />
+            <div class="range"></div>
+            <div class="fdesc"></div>
+        </div>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+</body>
+
+</html>
